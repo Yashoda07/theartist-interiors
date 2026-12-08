@@ -10,6 +10,12 @@ import SEO from "@/components/SEO";
 type Project = { src: string; title?: string; category: string };
 
 const livingRoomBase = [
+  "https://i.postimg.cc/J4tz97sp/prachi-living-sofa-corner.png",
+  "https://i.postimg.cc/vH7VZZYc/prachi-living-sofa-full-wall.png",
+  "https://i.postimg.cc/7YzffQmS/prachi-living-sofa-dining.png",
+  "https://i.postimg.cc/d1F9xy3k/prachi-living-mandir.png",
+  "https://i.postimg.cc/sgDdtMB8/prachi-living-full2.png",
+  "https://i.postimg.cc/3wqTj3w5/prachi-living-full1.png",
   "https://i.postimg.cc/wMJbmp1J/prachi-living-tv-front.png",
   "https://i.postimg.cc/qBZFD1cz/prachi-living-full-sofa.png",
   "https://i.postimg.cc/6qQD2SdY/prachi-living-tv.png",
