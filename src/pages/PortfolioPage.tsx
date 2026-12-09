@@ -21,6 +21,7 @@ const livingRoomBase = [
   "https://i.postimg.cc/6qQD2SdY/prachi-living-tv.png",
   "https://i.postimg.cc/prXtQyt7/prachi-living-sofa.png",
   "https://i.postimg.cc/bNyvLNTp/prachi-living-dining.png",
+  "https://i.postimg.cc/gJQzNZw9/design-philosophy.png",
   "https://i.postimg.cc/9F7Z1Lc4/Untitled-design5.png",
   "https://i.postimg.cc/8PD52GvX/Untitled-design112.png",
   "https://i.postimg.cc/jjrW8TZc/Untitled-design2.png",
