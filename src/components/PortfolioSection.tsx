@@ -8,6 +8,9 @@ import ImageLightbox from "./ImageLightbox";
 type Item = { src: string; title: string; category: string };
 
 const items: Item[] = [
+  { src: "https://i.postimg.cc/J4tz97sp/prachi-living-sofa-corner.png", title: "Canvas & Comfort", category: "Living Room" },
+  { src: "https://i.postimg.cc/6qQD2SdY/prachi-living-tv.png", title: "The Media Atelier", category: "Living Room" },
+  { src: "https://i.postimg.cc/bNyvLNTp/prachi-living-dining.png", title: "The Culinary Lounge", category: "Living Room" },
   { src: "https://i.postimg.cc/1XSpYWhV/Untitled-designb.png", title: "Curved Accent Bedroom", category: "Bedroom" },
   { src: "https://i.postimg.cc/qvNgBRZZ/Untitled-design.png", title: "Warm Ambient Bedroom", category: "Bedroom" },
   { src: "https://i.postimg.cc/jq1p0SPD/Untitled-design1.png", title: "Sculpted Cove Bedroom", category: "Bedroom" },
