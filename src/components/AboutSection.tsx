@@ -10,7 +10,7 @@ import {
 
 import profileImage from "@/assets/aadarsh-profile.webp";
 
-const linkedInUrl = "https://www.linkedin.com/";
+const linkedInUrl = "https://www.linkedin.com/in/aadarsh-chaubey";
 
 const principles = [
   {
