@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   Gem,
@@ -166,12 +166,19 @@ const AboutSection = () => {
             </p>
 
             {/* LinkedIn */}
-            <a
-              href={linkedInUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/about"
               className="group inline-flex items-center gap-3 mt-8 w-fit"
             >
+              <span className="text-xs font-semibold uppercase tracking-[0.15em] border-b border-[#987653] pb-1">
+                Know More
+              </span>
+            
+              <ArrowRight
+                size={15}
+                className="text-[#80644B] transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </Link>
               <span className="flex items-center justify-center w-8 h-8 bg-[#30271F] text-white rounded-sm">
                 <Linkedin size={17} />
               </span>
