@@ -10,6 +10,7 @@ import Index from "./pages/Index.tsx";
 // navigation back to the main page.
 const PortfolioPage = lazy(() => import("./pages/PortfolioPage.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const AboutPage = lazy(() => import("./pages/AboutPage.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -40,10 +41,10 @@ const App = () => (
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/contact" element={<Index />} />
             <Route path="/chat" element={<Index />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
