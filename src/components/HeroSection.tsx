@@ -1,126 +1,109 @@
-import { useEffect, useState } from "react";
+
 import { motion } from "framer-motion";
-import heroImage from "@/assets/hero-interior.webp";
+import heroImage from "@/assets/project-living2.jpg";
 
 const HeroSection = () => {
-  const [videoReady, setVideoReady] = useState(false);
-  const [enableVideo, setEnableVideo] = useState(false);
-
-  // Enable video on every screen — respect reduced motion & data-saver only.
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    setEnableVideo(true);
-  }, []);
-
   return (
-  <section id="home" className="relative min-h-screen flex items-end overflow-hidden">
-    {/* Instant LQIP/poster background — visible immediately, no grey flash */}
-    <div
-      className="absolute inset-0 bg-cover bg-center"
-      style={{ backgroundImage: `url(${heroImage})` }}
-      aria-hidden="true"
-    />
+    <section
+      id="home"
+      className="relative mt-14 md:mt-[90px] min-h-[calc(100svh-3.5rem)] md:min-h-[calc(100svh-90px)] flex items-center overflow-hidden bg-[#45382F]"
+    >
+      {/* Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroImage})` }}
+        aria-hidden="true"
+      />
 
-    {/* Background video — desktop only; lazy fades in once it can play */}
-    {enableVideo && (
-      <div className="absolute inset-0">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster={heroImage}
-          onCanPlay={() => setVideoReady(true)}
-          className={`w-full h-full object-cover transition-opacity duration-700 ${videoReady ? "opacity-100" : "opacity-0"}`}
+      {/* Image Overlay */}
+      <div className="absolute inset-0 bg-black/25" />
+
+      <div className="absolute inset-0 bg-gradient-to-r from-[#211913]/75 via-[#211913]/45 to-transparent" />
+
+      <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
+
+      {/* Hero Content */}
+      <div className="relative z-10 w-full section-padding pt-20 pb-36 md:pt-24 md:pb-40">
+
+        {/* Eyebrow */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="mb-7"
         >
-          <source
-            src="/herosectionbgvideo.mp4"
-            type="video/mp4"
-          />
-        </video>
+          <p className="text-[10px] md:text-xs font-medium uppercase tracking-[0.19em] text-white/90">
+            THE ARTIST INTERIORS
+            <span className="mx-3 text-white/60">/</span>
+            INTERIOR DESIGN STUDIO
+          </p>
+
+          <div className="mt-5 w-full max-w-[470px] h-px bg-white/35" />
+        </motion.div>
+
+        {/* Main Heading */}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 1 }}
+          className="font-display font-light text-white tracking-[-0.035em] leading-[0.98] text-[43px] sm:text-5xl md:text-7xl lg:text-[82px] xl:text-[90px] max-w-[1000px] mb-7"
+        >
+          Spaces Designed
+          <br />
+          Around the Art of Living.
+        </motion.h1>
+
+        {/* Supporting Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
+          className="font-body text-sm sm:text-base md:text-xl text-white/90 leading-relaxed max-w-[550px] mb-9"
+        >
+          Thoughtfully designed residential interiors,
+          <br className="hidden sm:block" />
+          from concept to considered execution.
+        </motion.p>
+
+        {/* CTA Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.8 }}
+          className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start"
+        >
+          <a
+            href="#portfolio"
+            className="inline-flex items-center justify-center min-h-[54px] px-8 md:px-9 bg-[#98704F] hover:bg-[#805D40] text-white text-[11px] md:text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-300"
+          >
+            Explore Projects
+          </a>
+
+          <a
+            href="#contact-footer"
+            className="inline-flex items-center justify-center min-h-[54px] px-8 md:px-9 border border-white/85 text-white text-[11px] md:text-xs font-semibold uppercase tracking-[0.16em] hover:bg-white hover:text-[#3B3028] transition-all duration-300"
+          >
+            Start a Project
+          </a>
+        </motion.div>
       </div>
-    )}
 
-    {/* Lighter overlay so the video remains visible while keeping text readable */}
-    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/15" />
-    <div className="absolute inset-0 bg-black/10" />
-
-
-    {/* Content */}
-    <div className="relative z-10 section-padding pb-32 md:pb-28 w-full">
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3, duration: 0.8 }}
-        className="text-base md:text-lg font-medium uppercase tracking-[0.2em] text-white mb-6 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
-      >
-        Aadarsh Chaubey — Founder | The Artist Interiors
-      </motion.p>
-
-      <motion.h1
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 1 }}
-        className="font-display font-light tracking-tight leading-[0.95] text-white max-w-4xl mb-10 drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)] text-5xl md:text-7xl lg:text-8xl"
-      >
-        We Design
-        <br />
-        <span className="text-[#C98A5A] font-semibold drop-shadow-sm">
-          your Desires
-        </span>
-      </motion.h1>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8, duration: 0.8 }}
-        className="flex flex-wrap gap-4 items-center mb-16"
-      >
-        <a
-          href="#portfolio"
-          className="px-8 py-4 bg-accent text-white text-sm md:text-base font-semibold uppercase tracking-[0.15em] hover:bg-accent/90 transition-all duration-300 hover-lift active:scale-95 shadow-lg"
-        >
-          View Projects
-        </a>
-        <a
-          href="#skills"
-          className="px-8 py-4 border-2 border-white text-white text-sm md:text-base font-semibold uppercase tracking-[0.15em] hover:bg-white/15 transition-all duration-300 active:scale-95 backdrop-blur-sm"
-        >
-          Explore Services
-        </a>
-      </motion.div>
-
-      {/* Stats */}
+      {/* Bottom Information Strip */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="flex gap-10 md:gap-20"
+        transition={{ delay: 0.9, duration: 1 }}
+        className="absolute bottom-0 left-0 right-0 z-10 border-t border-white/25 px-6 md:px-12 lg:px-20 xl:px-32 py-5 md:py-6"
       >
-        {[
-          { num: "30+", label: "Projects Delivered" },
-          { num: "5+", label: "Years Experience" },
-          { num: "3", label: "Core Services" },
-        ].map((s) => (
-          <div key={s.label}>
-            <div className="text-4xl md:text-5xl font-display font-light text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">{s.num}</div>
-            <div className="text-xs md:text-sm uppercase tracking-widest text-white/90 mt-1 drop-shadow-md">{s.label}</div>
-          </div>
-        ))}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[9px] sm:text-[10px] md:text-xs font-medium uppercase tracking-[0.13em] text-white/90">
+          <span>Mumbai, India</span>
+          <span className="text-white/60">·</span>
+          <span>Design & Execution</span>
+          <span className="text-white/60">·</span>
+          <span>Remote Design Consultancy</span>
+        </div>
       </motion.div>
-    </div>
-
-    {/* Description bottom-right — small, structured on every screen */}
-    <motion.p
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 1.2, duration: 0.8 }}
-      className="absolute bottom-4 right-4 md:bottom-8 md:right-12 lg:right-20 z-10 text-[11px] md:text-xs lg:text-sm text-white/85 max-w-[200px] md:max-w-xs text-right leading-snug md:leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
-    >
-      5+ years crafting extraordinary spaces — Interior Design, 3D Visualization & Site Execution. Serving clients globally (3D) and locally in Mumbai & Pune.
-    </motion.p>
-  </section>
+    </section>
   );
 };
 
