@@ -1,6 +1,5 @@
 
 import { motion } from "framer-motion";
-import heroImage from "@/assets/hero-interior.webp";
 
 const HeroSection = () => {
   return (
