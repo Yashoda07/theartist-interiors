@@ -1,13 +1,21 @@
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight } from "lucide-react";
-import AnimatedSection from "./AnimatedSection";
+import {
+  ChevronRight,
+  Palette,
+  Ruler,
+  Home,
+  Award,
+  ArrowUpRight,
+} from "lucide-react";
 
-import { Palette, Ruler, Home, Award } from "lucide-react";
+import AnimatedSection from "./AnimatedSection";
 
 const experiences = [
   {
     period: "Jan 2021 – Sep 2022",
+    shortPeriod: "2021 — 2022",
     title: "3D Visualizer",
     company: "Shrishti Interior Designer Studio",
     responsibilities: [
@@ -20,6 +28,7 @@ const experiences = [
   },
   {
     period: "Sep 2022 – Dec 2022",
+    shortPeriod: "2022",
     title: "Jr. Interior Designer",
     company: "Transatlantic LTD",
     responsibilities: [
@@ -32,6 +41,7 @@ const experiences = [
   },
   {
     period: "Jan 2023 – Dec 2024",
+    shortPeriod: "2023 — 2024",
     title: "Interior Designer",
     company: "Mystique Design Studio UG",
     responsibilities: [
@@ -44,6 +54,7 @@ const experiences = [
   },
   {
     period: "Sep 2022 – Present",
+    shortPeriod: "2022 — Present",
     title: "Founder & CEO",
     company: "The Artist Interiors",
     responsibilities: [
@@ -56,161 +67,217 @@ const experiences = [
   },
 ];
 
-const cardTints = [
-  "from-[hsl(38,55%,97%)] to-[hsl(38,45%,93%)] border-[hsl(38,55%,55%)]",
-  "from-[hsl(30,40%,96%)] to-[hsl(28,35%,92%)] border-[hsl(28,50%,50%)]",
-  "from-[hsl(25,40%,96%)] to-[hsl(20,32%,91%)] border-[hsl(20,45%,45%)]",
-  "from-[hsl(28,50%,95%)] to-[hsl(25,40%,90%)] border-[hsl(25,55%,42%)]",
-];
-
 const ExperienceSection = () => {
   const [active, setActive] = useState(experiences.length - 1);
 
   return (
     <section
       id="experience"
-      className="relative section-padding py-16 md:py-20 overflow-hidden bg-gradient-to-br from-card via-background to-secondary/40"
+      className="relative overflow-hidden bg-[#F4EEE5] text-[#30271F] section-padding py-20 md:py-28 lg:py-32"
     >
-      {/* Decorative blurred orbs */}
-      <div className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-accent/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-[hsl(38,60%,55%)]/10 blur-3xl" />
+      <div className="max-w-[1440px] mx-auto">
 
-      <div className="relative max-w-6xl mx-auto">
+        {/* Section Heading */}
         <AnimatedSection>
-          <div className="flex items-end justify-between flex-wrap gap-4 mb-8">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-14 md:mb-20">
+
             <div>
-              <p className="text-label mb-3">Experience</p>
-              <div className="gold-line mb-4" />
-              <h2 className="text-3xl md:text-5xl font-display font-light tracking-tight text-foreground">
-                A Journey of <span className="italic text-accent">Growth</span>
+              <div className="flex items-center gap-4 mb-6">
+                <p className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em]">
+                  Experience
+                </p>
+                <div className="w-16 h-px bg-[#987653]" />
+              </div>
+
+              <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-light tracking-[-0.035em] leading-[1.05]">
+                A Journey of{" "}
+                <span className="italic text-[#987653]">
+                  Growth.
+                </span>
               </h2>
             </div>
-            <p className="text-sm text-foreground/60 max-w-xs">
-              Tap any milestone to explore the story behind it.
+
+            <p className="max-w-[320px] text-sm md:text-[15px] leading-relaxed text-[#77695D]">
+              Every experience has shaped the way we approach design,
+              from visualising ideas to bringing thoughtfully designed
+              spaces to life.
             </p>
           </div>
         </AnimatedSection>
 
-        {/* Curved roadmap */}
-        <div className="relative">
-          {/* SVG curve - desktop, much more visible */}
-          <svg
-            className="hidden md:block absolute left-0 right-0 top-10 w-full h-28 pointer-events-none"
-            viewBox="0 0 1000 100"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <linearGradient id="roadGrad" x1="0" x2="1">
-                <stop offset="0%" stopColor="hsl(38,70%,50%)" stopOpacity="0.9" />
-                <stop offset="50%" stopColor="hsl(28,55%,40%)" stopOpacity="1" />
-                <stop offset="100%" stopColor="hsl(25,60%,38%)" stopOpacity="0.9" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M 20 60 Q 250 0 500 50 T 980 40"
-              fill="none"
-              stroke="url(#roadGrad)"
-              strokeWidth="5"
-              strokeDasharray="10 8"
-              strokeLinecap="round"
-            />
-          </svg>
+        {/* Experience Timeline */}
+        <AnimatedSection>
+          <div className="relative">
 
-          {/* Milestones row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 relative z-10">
-            {experiences.map((exp, i) => {
-              const isActive = active === i;
-              return (
-                <motion.button
-                  key={i}
-                  onClick={() => setActive(i)}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, margin: "-50px" }}
-                  transition={{ delay: i * 0.1, duration: 0.4 }}
-                  whileTap={{ scale: 0.96 }}
-                  className={`relative group bg-gradient-to-br ${cardTints[i]} border-2 rounded-xl p-3 md:p-4 text-left transition-all duration-300 ${
-                    isActive
-                      ? "shadow-xl scale-[1.03] ring-2 ring-accent/40"
-                      : "shadow-sm hover:shadow-md md:hover:-translate-y-1 opacity-90 hover:opacity-100"
-                  }`}
-                  aria-pressed={isActive}
-                >
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className={`w-9 h-9 md:w-10 md:h-10 rounded-lg bg-gradient-to-br from-accent to-[hsl(28,55%,40%)] flex items-center justify-center shadow-md transition-transform duration-300 ${isActive ? "scale-110" : ""}`}>
-                      <exp.Icon className="w-5 h-5 md:w-5 md:h-5 text-white" />
+            {/* Desktop Timeline Line */}
+            <div className="hidden md:block absolute top-[11px] left-0 right-0 h-px bg-[#C9B9A6]" />
+
+            {/* Milestone Selection */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-9 md:gap-8">
+
+              {experiences.map((exp, i) => {
+                const isActive = active === i;
+                const Icon = exp.Icon;
+
+                return (
+                  <button
+                    key={exp.title}
+                    onClick={() => setActive(i)}
+                    aria-pressed={isActive}
+                    className="group relative text-left focus:outline-none"
+                  >
+                    {/* Timeline Marker */}
+                    <div className="hidden md:flex relative z-10 items-center justify-center w-[23px] h-[23px] mb-8 rounded-full border border-[#B49A7D] bg-[#F4EEE5] transition-all duration-300">
+                      <span
+                        className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                          isActive
+                            ? "bg-[#806044] scale-100"
+                            : "bg-[#C9B9A6] scale-75 group-hover:bg-[#987653]"
+                        }`}
+                      />
                     </div>
-                    <span className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-foreground/70">
-                      Phase {i + 1}
-                    </span>
-                  </div>
-                  <p className="text-[11px] md:text-xs font-semibold uppercase tracking-wide text-foreground/75 leading-tight mb-1">
-                    {exp.period}
-                  </p>
-                  <h3 className="font-display text-base md:text-lg text-foreground leading-tight">
-                    {exp.title}
-                  </h3>
-                  {isActive && (
-                    <motion.div
-                      layoutId="active-pill"
-                      className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-accent shadow-lg shadow-accent/50"
-                    />
-                  )}
-                </motion.button>
-              );
-            })}
-          </div>
 
-          {/* Detail panel */}
-          <div className="mt-6 md:mt-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.35 }}
-                className="bg-card/80 backdrop-blur border border-border rounded-2xl p-5 md:p-7 shadow-md"
-              >
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
-                  <div>
-                    <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-accent text-accent-foreground mb-2">
-                      {experiences[active].period}
-                    </span>
-                    <h3 className="font-display text-2xl md:text-3xl text-foreground leading-tight">
-                      {experiences[active].title}
-                    </h3>
-                    <p className="text-base font-medium text-accent mt-1">
-                      {experiences[active].company}
+                    {/* Mobile Icon */}
+                    <div className="md:hidden flex items-center gap-2 mb-3">
+                      <Icon
+                        size={17}
+                        strokeWidth={1.4}
+                        className={
+                          isActive
+                            ? "text-[#806044]"
+                            : "text-[#A28A70]"
+                        }
+                      />
+                      <span className="text-[9px] uppercase tracking-[0.15em] text-[#8A7969]">
+                        Phase 0{i + 1}
+                      </span>
+                    </div>
+
+                    {/* Desktop Phase */}
+                    <p className="hidden md:block text-[10px] uppercase tracking-[0.17em] text-[#947C65] mb-3">
+                      Phase 0{i + 1}
                     </p>
-                  </div>
-                  {(() => {
-                    const ActiveIcon = experiences[active].Icon;
-                    return (
-                      <div className="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-gradient-to-br from-accent to-[hsl(28,55%,40%)] flex items-center justify-center shadow-lg">
-                        <ActiveIcon className="w-7 h-7 md:w-8 md:h-8 text-white" />
-                      </div>
-                    );
-                  })()}
-                </div>
-                <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
-                  {experiences[active].responsibilities.map((r, j) => (
-                    <motion.li
-                      key={j}
-                      initial={{ opacity: 0, x: 10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.1 + j * 0.06 }}
-                      className="text-base text-foreground/85 flex items-start gap-2 leading-relaxed"
+
+                    <p
+                      className={`text-[10px] md:text-[11px] uppercase tracking-[0.09em] mb-3 transition-colors duration-300 ${
+                        isActive
+                          ? "text-[#806044]"
+                          : "text-[#918477]"
+                      }`}
                     >
-                      <ChevronRight className="w-4 h-4 text-accent mt-1 shrink-0" />
-                      <span>{r}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </motion.div>
-            </AnimatePresence>
+                      {exp.shortPeriod}
+                    </p>
+
+                    <h3
+                      className={`font-display text-xl sm:text-2xl lg:text-[26px] leading-tight mb-4 transition-colors duration-300 ${
+                        isActive
+                          ? "text-[#30271F]"
+                          : "text-[#74675B] group-hover:text-[#30271F]"
+                      }`}
+                    >
+                      {exp.title}
+                    </h3>
+
+                    {/* Active Underline */}
+                    <div
+                      className={`h-[2px] transition-all duration-500 ${
+                        isActive
+                          ? "w-full bg-[#987653]"
+                          : "w-8 bg-[#D2C4B4] group-hover:w-1/2 group-hover:bg-[#987653]"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
           </div>
+        </AnimatedSection>
+
+        {/* Selected Experience Details */}
+        <div className="mt-12 md:mt-16 border-t border-[#CBBBA8] pt-9 md:pt-12">
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35 }}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-14"
+            >
+
+              {/* Left: Role and Company */}
+              <div className="lg:col-span-5">
+
+                <div className="flex items-center gap-3 mb-6">
+                  <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.16em] text-[#987653]">
+                    {experiences[active].period}
+                  </span>
+
+                  <span className="w-8 h-px bg-[#B9A58F]" />
+                </div>
+
+                <h3 className="font-display text-3xl md:text-4xl lg:text-[46px] font-light leading-tight mb-3">
+                  {experiences[active].title}
+                </h3>
+
+                <p className="text-sm md:text-base text-[#987653] font-medium">
+                  {experiences[active].company}
+                </p>
+
+                <div className="flex items-center gap-3 mt-9 text-[10px] uppercase tracking-[0.15em] text-[#8C7A68]">
+                  <span>Professional Journey</span>
+                  <ArrowUpRight size={14} />
+                </div>
+              </div>
+
+              {/* Right: Responsibilities */}
+              <div className="lg:col-span-7 lg:border-l lg:border-[#CBBBA8] lg:pl-12">
+
+                <p className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.18em] text-[#806044] mb-7">
+                  Key Contributions
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-9 gap-y-6">
+
+                  {experiences[active].responsibilities.map((item, i) => (
+                    <motion.div
+                      key={`${active}-${i}`}
+                      initial={{ opacity: 0, x: 8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.07, duration: 0.35 }}
+                      className="flex items-start gap-3"
+                    >
+                      <ChevronRight
+                        size={15}
+                        strokeWidth={1.5}
+                        className="shrink-0 mt-1 text-[#987653]"
+                      />
+
+                      <p className="text-sm md:text-[15px] leading-[1.8] text-[#62564B]">
+                        {item}
+                      </p>
+                    </motion.div>
+                  ))}
+
+                </div>
+              </div>
+
+            </motion.div>
+          </AnimatePresence>
         </div>
+
+        {/* Bottom Note */}
+        <div className="mt-16 md:mt-20 pt-6 border-t border-[#CBBBA8] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p className="text-[9px] md:text-[10px] uppercase tracking-[0.16em] text-[#8C7A68]">
+            The Artist Interiors
+          </p>
+
+          <p className="text-xs text-[#8C7A68]">
+            Experience shaped by creativity, precision and execution.
+          </p>
+        </div>
+
       </div>
     </section>
   );
