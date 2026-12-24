@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import heroImage from "@/assets/project-living2.jpg";
+import heroImage from "@/assets/hero-interior.webp";
 
 const HeroSection = () => {
   return (
@@ -11,7 +11,7 @@ const HeroSection = () => {
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroImage})` }}
+        style={{ backgroundImage: "url('/images/hero-interior.webp')" }}
         aria-hidden="true"
       />
 
