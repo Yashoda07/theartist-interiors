@@ -1,5 +1,5 @@
-
 import { motion } from "framer-motion";
+import heroImage from "@/assets/hero-interior.webp";
 
 const HeroSection = () => {
   return (
@@ -8,9 +8,10 @@ const HeroSection = () => {
       className="relative mt-14 md:mt-[90px] min-h-[calc(100svh-3.5rem)] md:min-h-[calc(100svh-90px)] flex items-center overflow-hidden bg-[#45382F]"
     >
       {/* Background Image */}
+      {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/hero-interior.webp')" }}
+        style={{ backgroundImage: `url(${heroImage})` }}
         aria-hidden="true"
       />
 
