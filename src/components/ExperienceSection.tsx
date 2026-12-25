@@ -8,6 +8,7 @@ import {
   Home,
   Award,
   ArrowUpRight,
+  Linkedin,
 } from "lucide-react";
 
 import AnimatedSection from "./AnimatedSection";
