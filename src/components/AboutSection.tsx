@@ -95,13 +95,13 @@ const AboutSection = () => {
                 />
               </a>
 
-              <a
-                href="#experience"
+              <Link
+                to="/about"
                 className="group relative text-[10px] md:text-xs font-semibold uppercase tracking-[0.15em] text-[#47382C] pb-2"
               >
                 Our Approach
                 <span className="absolute bottom-0 left-0 w-full h-px bg-[#987653] transition-all duration-300 group-hover:w-1/2" />
-              </a>
+              </Link>
             </div>
           </motion.div>
 
