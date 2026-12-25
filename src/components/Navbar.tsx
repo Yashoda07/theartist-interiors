@@ -15,7 +15,7 @@ const navItems: NavItem[] = [
   { label: "Studio", href: "#about", type: "hash" },
   { label: "Projects", href: "/portfolio", type: "route" },
   { label: "Services", href: "#skills", type: "hash" },
-  { label: "Our Approach", href: "#experience", type: "hash" },
+  { label: "Our Approach", href: "/about", type: "route" },
   { label: "Testimonials", href: "#testimonials", type: "hash" },
   { label: "Contact", href: "#contact-footer", type: "hash" },
 ];
