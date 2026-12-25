@@ -5,12 +5,9 @@ import {
   House,
   Handshake,
   ArrowRight,
-  Linkedin,
 } from "lucide-react";
 
 import profileImage from "@/assets/aadarsh-profile.webp";
-
-const linkedInUrl = "https://www.linkedin.com/in/aadarsh-chaubey";
 
 const principles = [
   {
@@ -179,27 +176,6 @@ const AboutSection = () => {
                 className="text-[#80644B] transition-transform duration-300 group-hover:translate-x-1"
               />
             </Link>
-            
-            {/* Connect on LinkedIn */}
-            <a
-              href="https://www.linkedin.com/company/theartistinteriors"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 mt-5 w-fit"
-            >
-              <span className="flex items-center justify-center w-8 h-8 bg-[#30271F] text-white rounded-sm">
-                <Linkedin size={17} />
-              </span>
-            
-              <span className="text-xs font-medium border-b border-[#987653] pb-1">
-                Connect on LinkedIn
-              </span>
-            
-              <ArrowRight
-                size={14}
-                className="text-[#80644B] transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </a>
           </motion.div>
         </div>
 
