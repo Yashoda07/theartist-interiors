@@ -268,37 +268,46 @@ const ExperienceSection = () => {
           </AnimatePresence>
         </div>
 
-        {/* Bottom Studio & LinkedIn */}
-        <div className="mt-16 md:mt-20 pt-6 border-t border-[#CBBBA8] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Bottom Studio, LinkedIn & Closing Note */}
+        <div className="mt-16 md:mt-20 pt-6 border-t border-[#CBBBA8] grid grid-cols-1 md:grid-cols-3 items-center gap-5">
         
-          <p className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.17em] text-[#51473E]">
-            The Artist Interiors
-          </p>
+          {/* Left: Studio Name */}
+          <div className="text-center md:text-left">
+            <p className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.17em] text-[#51473E]">
+              The Artist Interiors
+            </p>
+          </div>
         
-          <a
-            href="https://www.linkedin.com/company/theartistinteriors"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 w-fit"
-          >
-            <span className="flex items-center justify-center w-7 h-7 bg-[#30271F] text-white rounded-sm">
-              <Linkedin size={15} />
-            </span>
+          {/* Center: LinkedIn */}
+          <div className="flex justify-center">
+            <a
+              href="https://www.linkedin.com/company/theartistinteriors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 w-fit"
+            >
+              <span className="flex items-center justify-center w-7 h-7 bg-[#30271F] text-white rounded-sm">
+                <Linkedin size={15} />
+              </span>
         
-            <span className="text-xs font-medium text-[#51473E] border-b border-[#987653] pb-1">
-              Connect on LinkedIn
-            </span>
+              <span className="text-xs font-medium text-[#51473E] border-b border-[#987653] pb-1">
+                Connect on LinkedIn
+              </span>
         
-            <ArrowUpRight
-              size={14}
-              className="text-[#80644B] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-            />
-          </a>
-
-          <p className="text-xs text-[#8C7A68]">
-            Experience shaped by creativity, precision and execution.
-          </p>
-          
+              <ArrowUpRight
+                size={14}
+                className="text-[#80644B] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
+            </a>
+          </div>
+        
+          {/* Right: Closing Note */}
+          <div className="text-center md:text-right">
+            <p className="text-xs leading-relaxed text-[#8C7A68]">
+              Experience shaped by creativity, precision and execution.
+            </p>
+          </div>
+        
         </div>
     </section>
   );
