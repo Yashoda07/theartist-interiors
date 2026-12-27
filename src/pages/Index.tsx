@@ -28,7 +28,7 @@ const Index = () => {
   }, [location.hash]);
 
   return (
-    <main className="overflow-x-hidden">
+    <main className="overflow-x-clip">
       <SEO
         title="The Artist Interiors — Interior Design & 3D Visualization Studio | Mumbai & Pune"
         description="The Artist Interiors by Aadarsh Chaubey — interior design, 3D visualization and site execution for premium homes across Mumbai, Pune and clients worldwide."
