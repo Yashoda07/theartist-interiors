@@ -63,6 +63,7 @@ const heroSlides = [
   },
 ];
 
+
 type HeroImageLayerProps = {
   progress: MotionValue<number>;
   image: string;
@@ -81,14 +82,14 @@ const HeroImageLayer = ({
   const start = index / total;
   const end = (index + 1) / total;
 
-  const fadeInStart = Math.max(0, start - 0.06);
-  const fadeInEnd = start + 0.06;
-  const fadeOutStart = end - 0.06;
-  const fadeOutEnd = Math.min(1, end + 0.06);
-
   const opacity = useTransform(
     progress,
-    [fadeInStart, fadeInEnd, fadeOutStart, fadeOutEnd],
+    [
+      Math.max(0, start - 0.04),
+      start + 0.04,
+      end - 0.04,
+      Math.min(1, end + 0.04),
+    ],
     [
       index === 0 ? 1 : 0,
       1,
@@ -100,18 +101,19 @@ const HeroImageLayer = ({
   const scale = useTransform(
     progress,
     [start, end],
-    [1.09, 1]
+    [1.12, 1]
   );
 
   return (
-    <motion.div
-      aria-label={alt}
-      role="img"
-      className="absolute inset-0 bg-cover bg-center will-change-[opacity,transform]"
+    <motion.img
+      src={image}
+      alt={alt}
+      draggable={false}
+      className="absolute inset-0 h-full w-full object-cover object-center"
       style={{
         opacity,
         scale,
-        backgroundImage: `url("${image}")`,
+        zIndex: index + 1,
       }}
     />
   );
